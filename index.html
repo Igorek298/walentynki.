@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walentynkowa strona</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .heart {
+            font-size: 120px; /* duże serce */
+            color: #e74c3c;   
+            margin-bottom: 20px;
+            animation: beat 1s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .question {
+            margin-bottom: 60px;
+            font-size: 40px;
+            font-weight: normal;
+            text-align: center;
+            color: black;
+        }
+        .buttons {
+            display: flex;
+            gap: 30px;
+        }
+        .btn {
+            padding: 45px 70px;
+            font-size: 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+        .green {
+            background-color: #2ecc71;
+        }
+        .red {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1 class="question">Czy zostaniesz moją walentynką?</h1>
+        <div class="buttons">
+            <button class="btn green">Tak</button>
+            <button class="btn red">Nie</button>
+        </div>
+    </div>
+
+    <script>
+        const redBtn = document.querySelector('.red');
+        const greenBtn = document.querySelector('.green');
+
+        let redOffset = 0;   // przesunięcie czerwonego przycisku w px
+        let greenScale = 1;  // początkowa skala zielonego przycisku
+
+        // Kliknięcie zielonego przycisku – przejście do kolejnej strony
+        greenBtn.addEventListener('click', () => {
+            window.location.href = 'kolejna.html';
+        });
+
+        // Kliknięcie czerwonego przycisku
+        redBtn.addEventListener('click', () => {
+            redOffset += 10;     // przesunięcie w prawo o 10px
+            greenScale += 0.1;   // powiększenie zielonego o 10%
+
+            redBtn.style.transform = `translateX(${redOffset}px)`;
+            greenBtn.style.transform = `scale(${greenScale})`;
+        });
+    </script>
+</body>
+</html>
